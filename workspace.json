@@ -1,0 +1,1253 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4 системи TuningSpec & Build Hub (ЛР № 8)",
+  "documentation" : { },
+  "id" : 1,
+  "lastModifiedDate" : "2026-12-08T18:52:11Z",
+  "model" : {
+    "deploymentNodes" : [ {
+      "containerInstances" : [ {
+        "containerId" : "8",
+        "environment" : "Production",
+        "id" : "59",
+        "instanceId" : 1,
+        "properties" : {
+          "structurizr.dsl.identifier" : "spaInst"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном доступу",
+          "destinationId" : "65",
+          "id" : "66",
+          "linkedRelationshipId" : "35",
+          "sourceId" : "59",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Викликає REST API з токеном доступу",
+          "destinationId" : "68",
+          "id" : "69",
+          "linkedRelationshipId" : "35",
+          "sourceId" : "59",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Завантажує SPA й надсилає запити до API",
+          "destinationId" : "62",
+          "id" : "83",
+          "sourceId" : "59",
+          "tags" : "Relationship",
+          "technology" : "HTTPS, порт 443"
+        } ],
+        "tags" : "Container Instance"
+      } ],
+      "environment" : "Production",
+      "id" : "58",
+      "instances" : "1",
+      "name" : "Пристрій користувача",
+      "properties" : {
+        "structurizr.dsl.identifier" : "a030517b-8914-4e14-8c32-47e2c283c586"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК або смартфон, сучасний браузер"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "children" : [ {
+            "containerInstances" : [ {
+              "containerId" : "9",
+              "environment" : "Production",
+              "id" : "65",
+              "instanceId" : 1,
+              "properties" : {
+                "structurizr.dsl.identifier" : "apiInst1"
+              },
+              "relationships" : [ {
+                "description" : "Зберігає й читає файли",
+                "destinationId" : "73",
+                "id" : "74",
+                "linkedRelationshipId" : "37",
+                "sourceId" : "65",
+                "technology" : "S3 API/HTTPS"
+              }, {
+                "description" : "Читає й записує дані, додає листи до outbox",
+                "destinationId" : "78",
+                "id" : "79",
+                "linkedRelationshipId" : "36",
+                "sourceId" : "65",
+                "technology" : "SQL/TCP"
+              } ],
+              "tags" : "Container Instance"
+            } ],
+            "environment" : "Production",
+            "id" : "64",
+            "instances" : "1",
+            "name" : "api-1",
+            "properties" : {
+              "structurizr.dsl.identifier" : "868abd60-cdfd-497e-a676-d8bd9569a0b3"
+            },
+            "tags" : "Element,Deployment Node",
+            "technology" : "Контейнер Docker, uvicorn"
+          }, {
+            "containerInstances" : [ {
+              "containerId" : "9",
+              "environment" : "Production",
+              "id" : "68",
+              "instanceId" : 1,
+              "properties" : {
+                "structurizr.dsl.identifier" : "apiInst2"
+              },
+              "relationships" : [ {
+                "description" : "Зберігає й читає файли",
+                "destinationId" : "73",
+                "id" : "75",
+                "linkedRelationshipId" : "37",
+                "sourceId" : "68",
+                "technology" : "S3 API/HTTPS"
+              }, {
+                "description" : "Читає й записує дані, додає листи до outbox",
+                "destinationId" : "78",
+                "id" : "80",
+                "linkedRelationshipId" : "36",
+                "sourceId" : "68",
+                "technology" : "SQL/TCP"
+              } ],
+              "tags" : "Container Instance"
+            } ],
+            "environment" : "Production",
+            "id" : "67",
+            "instances" : "1",
+            "name" : "api-2",
+            "properties" : {
+              "structurizr.dsl.identifier" : "51d00c43-3050-4bad-9ba7-f4bc9962a0e3"
+            },
+            "tags" : "Element,Deployment Node",
+            "technology" : "Контейнер Docker, uvicorn"
+          }, {
+            "containerInstances" : [ {
+              "containerId" : "22",
+              "environment" : "Production",
+              "id" : "71",
+              "instanceId" : 1,
+              "properties" : {
+                "structurizr.dsl.identifier" : "workerInst"
+              },
+              "relationships" : [ {
+                "description" : "Вибирає неопрацьовані листи й позначає надісланими",
+                "destinationId" : "78",
+                "id" : "81",
+                "linkedRelationshipId" : "38",
+                "sourceId" : "71",
+                "technology" : "SQL/TCP"
+              } ],
+              "tags" : "Container Instance"
+            } ],
+            "environment" : "Production",
+            "id" : "70",
+            "instances" : "1",
+            "name" : "worker",
+            "properties" : {
+              "structurizr.dsl.identifier" : "bbe9bff3-f0c9-4d13-af8d-948f71a0f7bd"
+            },
+            "tags" : "Element,Deployment Node",
+            "technology" : "Контейнер Docker"
+          }, {
+            "containerInstances" : [ {
+              "containerId" : "24",
+              "environment" : "Production",
+              "id" : "73",
+              "instanceId" : 1,
+              "properties" : {
+                "structurizr.dsl.identifier" : "filesInst"
+              },
+              "tags" : "Container Instance"
+            } ],
+            "environment" : "Production",
+            "id" : "72",
+            "instances" : "1",
+            "name" : "minio",
+            "properties" : {
+              "structurizr.dsl.identifier" : "9d44ed9b-1759-4553-9b61-8a8cd9c77c32"
+            },
+            "tags" : "Element,Deployment Node",
+            "technology" : "Контейнер Docker, том на SSD"
+          } ],
+          "environment" : "Production",
+          "id" : "63",
+          "instances" : "1",
+          "name" : "Docker Engine",
+          "properties" : {
+            "structurizr.dsl.identifier" : "72422171-3c69-4092-87a7-e33db3bfd7cb"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "Docker 27, restart: always"
+        } ],
+        "environment" : "Production",
+        "id" : "61",
+        "infrastructureNodes" : [ {
+          "description" : "TLS, роздача статичних файлів SPA, балансування /api між екземплярами API",
+          "environment" : "Production",
+          "id" : "62",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити до API",
+            "destinationId" : "65",
+            "id" : "84",
+            "sourceId" : "62",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          }, {
+            "description" : "Передає запити до API",
+            "destinationId" : "68",
+            "id" : "85",
+            "sourceId" : "62",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "nginx"
+        } ],
+        "instances" : "1",
+        "name" : "ВМ застосунків",
+        "properties" : {
+          "structurizr.dsl.identifier" : "7a125b92-69b5-4156-bda7-00e53791e8c8"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, 4 vCPU, 8 ГБ"
+      }, {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "23",
+            "environment" : "Production",
+            "id" : "78",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "77",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "33109ebd-cb02-44a4-9802-8230be7dcb76"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8 Community Server"
+        } ],
+        "environment" : "Production",
+        "id" : "76",
+        "infrastructureNodes" : [ {
+          "description" : "Щоденний дамп БД, зберігання 30 днів (QR-08)",
+          "environment" : "Production",
+          "id" : "82",
+          "name" : "Резервне копіювання",
+          "properties" : {
+            "structurizr.dsl.identifier" : "backup"
+          },
+          "relationships" : [ {
+            "description" : "Створює щоденний дамп",
+            "destinationId" : "78",
+            "id" : "86",
+            "sourceId" : "82",
+            "tags" : "Relationship",
+            "technology" : "mysqldump/TCP"
+          }, {
+            "description" : "Вивантажує копії дампів",
+            "destinationId" : "73",
+            "id" : "87",
+            "sourceId" : "82",
+            "tags" : "Relationship",
+            "technology" : "S3 API"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "cron, mysqldump"
+        } ],
+        "instances" : "1",
+        "name" : "ВМ бази даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ac1ab9d3-a57b-4989-8dc0-5d5675bc89b0"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, 2 vCPU, 4 ГБ"
+      } ],
+      "environment" : "Production",
+      "id" : "60",
+      "instances" : "1",
+      "name" : "Хмарний провайдер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "81aa19d3-06d6-40ba-a7df-502df4f65e2a"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Регіон ЄС, приватна мережа"
+    } ],
+    "people" : [ {
+      "description" : "Незареєстрований користувач: переглядає каталог опублікованих проєктів",
+      "id" : "1",
+      "name" : "Відвідувач",
+      "properties" : {
+        "structurizr.dsl.identifier" : "visitor"
+      },
+      "relationships" : [ {
+        "description" : "Переглядає каталог опублікованих проєктів",
+        "destinationId" : "7",
+        "id" : "25",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Переглядає каталог проєктів",
+        "destinationId" : "8",
+        "id" : "32",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Власник авто або майстер-тюнер з делегованим правом: веде конфігурації, перевіряє деталі, вносить заміри",
+      "id" : "2",
+      "name" : "Учасник проєкту авто",
+      "properties" : {
+        "structurizr.dsl.identifier" : "member"
+      },
+      "relationships" : [ {
+        "description" : "Веде авто й Build Sheet, перевіряє сумісність деталей, імпортує заміри",
+        "destinationId" : "7",
+        "id" : "26",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Записує заїзди й експортує їх у файл",
+        "destinationId" : "5",
+        "id" : "30",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Купує деталі за посиланнями з каталогу",
+        "destinationId" : "6",
+        "id" : "31",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Веде конфігурації, перевіряє деталі, завантажує файли замірів",
+        "destinationId" : "8",
+        "id" : "33",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Веде довідники й каталог деталей, розглядає скарги на проєкти",
+      "id" : "3",
+      "name" : "Адміністратор",
+      "properties" : {
+        "structurizr.dsl.identifier" : "admin"
+      },
+      "relationships" : [ {
+        "description" : "Веде довідники й каталог деталей, розглядає скарги",
+        "destinationId" : "7",
+        "id" : "27",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Веде каталог і модерує проєкти",
+        "destinationId" : "8",
+        "id" : "34",
+        "sourceId" : "3",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Доставляє листи підтвердження e-mail і відновлення доступу (ES-01)",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "Поштовий сервіс",
+      "properties" : {
+        "structurizr.dsl.identifier" : "mail"
+      },
+      "relationships" : [ {
+        "description" : "Доставляє листи",
+        "destinationId" : "2",
+        "id" : "29",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "GPS-вимірювач динаміки з мобільним застосунком; експортує заїзди у файл (ES-02)",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Dragy",
+      "properties" : {
+        "structurizr.dsl.identifier" : "dragy"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "description" : "Інтернет-магазини партнерів, де купують деталі (ES-03)",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "Сайти постачальників",
+      "properties" : {
+        "structurizr.dsl.identifier" : "shops"
+      },
+      "tags" : "Element,Software System,External"
+    }, {
+      "containers" : [ {
+        "description" : "Інтерфейс користувача: профіль авто, Build Sheet, перевірки, заміри, каталог проєктів, адміністрування",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "spa"
+        },
+        "relationships" : [ {
+          "description" : "Викликає REST API з токеном доступу",
+          "destinationId" : "9",
+          "id" : "35",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        }, {
+          "description" : "Надсилає запити з токеном доступу",
+          "destinationId" : "10",
+          "id" : "40",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Browser",
+        "technology" : "TypeScript, React"
+      }, {
+        "components" : [ {
+          "description" : "Перевіряє JWT, роль користувача і право редагування авто (QR-05, QR-06)",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "10",
+          "name" : "Автентифікація й авторизація",
+          "properties" : {
+            "structurizr.dsl.identifier" : "auth"
+          },
+          "relationships" : [ {
+            "description" : "Передає автентифікований запит",
+            "destinationId" : "11",
+            "id" : "41",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає автентифікований запит",
+            "destinationId" : "12",
+            "id" : "42",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає автентифікований запит",
+            "destinationId" : "13",
+            "id" : "43",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Перевіряє власника авто й делегування",
+            "destinationId" : "17",
+            "id" : "44",
+            "sourceId" : "10",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI Depends, PyJWT"
+        }, {
+          "description" : "REST-ресурс /checks: приймає запит на перевірку і повертає статус",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "11",
+          "name" : "Роутер перевірок",
+          "properties" : {
+            "structurizr.dsl.identifier" : "checkRouter"
+          },
+          "relationships" : [ {
+            "description" : "Запускає перевірку",
+            "destinationId" : "14",
+            "id" : "45",
+            "sourceId" : "11",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI APIRouter"
+        }, {
+          "description" : "REST-ресурс /measurements: завантаження файлу, імпорт, ручне внесення, порівняння",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "12",
+          "name" : "Роутер замірів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "measRouter"
+          },
+          "relationships" : [ {
+            "description" : "Передає файл і обрані заміри",
+            "destinationId" : "16",
+            "id" : "46",
+            "sourceId" : "12",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI APIRouter"
+        }, {
+          "description" : "REST-ресурси /vehicles, /build-sheets, /parts, /projects, /complaints, /auth",
+          "documentation" : { },
+          "group" : "Шар представлення",
+          "id" : "13",
+          "name" : "Роутер авто, конфігурацій і каталогу",
+          "properties" : {
+            "structurizr.dsl.identifier" : "coreRouter"
+          },
+          "relationships" : [ {
+            "description" : "Викликає сценарії авто й конфігурацій",
+            "destinationId" : "17",
+            "id" : "47",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Викликає сценарії реєстрації, публікації й модерації",
+            "destinationId" : "18",
+            "id" : "48",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "FastAPI APIRouter"
+        }, {
+          "description" : "Сценарій перевірки: завантаження авто й деталі, повнота параметрів, формування статусу",
+          "documentation" : { },
+          "group" : "Шар застосунку",
+          "id" : "14",
+          "name" : "Перевірка сумісності",
+          "properties" : {
+            "structurizr.dsl.identifier" : "checkSvc"
+          },
+          "relationships" : [ {
+            "description" : "Виконує правила за видами перевірок",
+            "destinationId" : "15",
+            "id" : "49",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає авто й деталь, зберігає перевірку",
+            "destinationId" : "19",
+            "id" : "50",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Набір правил за видами перевірок за спільним інтерфейсом (патерн Strategy)",
+          "documentation" : { },
+          "group" : "Шар застосунку",
+          "id" : "15",
+          "name" : "Правила сумісності",
+          "properties" : {
+            "structurizr.dsl.identifier" : "rules"
+          },
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Імпорт замірів, відкидання дублікатів, прив'язка до Build Sheet, чинного на дату, ручне внесення, порівняння",
+          "documentation" : { },
+          "group" : "Шар застосунку",
+          "id" : "16",
+          "name" : "Заміри",
+          "properties" : {
+            "structurizr.dsl.identifier" : "measSvc"
+          },
+          "relationships" : [ {
+            "description" : "Розбирає файл експорту",
+            "destinationId" : "20",
+            "id" : "51",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Зберігає оригінал файлу",
+            "destinationId" : "21",
+            "id" : "52",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає заміри й чинний Build Sheet, зберігає заміри",
+            "destinationId" : "19",
+            "id" : "53",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Профіль авто, делегування права, Build Sheet, позиції, карти ECU/TCU",
+          "documentation" : { },
+          "group" : "Шар застосунку",
+          "id" : "17",
+          "name" : "Авто й конфігурації",
+          "properties" : {
+            "structurizr.dsl.identifier" : "buildSvc"
+          },
+          "relationships" : [ {
+            "description" : "Читає й зберігає авто, Build Sheet, делегування",
+            "destinationId" : "19",
+            "id" : "54",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реєстрація і вхід, публікація проєктів, скарги й модерація, довідники",
+          "documentation" : { },
+          "group" : "Шар застосунку",
+          "id" : "18",
+          "name" : "Облікові записи й спільнота",
+          "properties" : {
+            "structurizr.dsl.identifier" : "communitySvc"
+          },
+          "relationships" : [ {
+            "description" : "Зберігає користувачів, проєкти, скарги й листи outbox",
+            "destinationId" : "19",
+            "id" : "55",
+            "sourceId" : "18",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Реалізують інтерфейси ІРепозиторій… для таблиць ЛР № 4 (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури (адаптери)",
+          "id" : "19",
+          "name" : "Репозиторії MySQL",
+          "properties" : {
+            "structurizr.dsl.identifier" : "repos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані",
+            "destinationId" : "23",
+            "id" : "56",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy 2"
+        }, {
+          "description" : "Реалізує ІДжерелоЗамірів: розбирає файл експорту Dragy у заміри (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури (адаптери)",
+          "id" : "20",
+          "name" : "Адаптер Dragy",
+          "properties" : {
+            "structurizr.dsl.identifier" : "dragyAdapter"
+          },
+          "tags" : "Element,Component",
+          "technology" : "Python, csv"
+        }, {
+          "description" : "Реалізує ІСховищеФайлів: зберігає й читає файли в S3-сумісному сховищі (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури (адаптери)",
+          "id" : "21",
+          "name" : "Адаптер сховища файлів",
+          "properties" : {
+            "structurizr.dsl.identifier" : "fileAdapter"
+          },
+          "relationships" : [ {
+            "description" : "Записує й читає об'єкти",
+            "destinationId" : "24",
+            "id" : "57",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "S3 API/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "boto3"
+        } ],
+        "description" : "Уся серверна логіка у вигляді модульного моноліту: REST API, перевірки сумісності, імпорт замірів, модерація",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "TuningSpec API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Читає й записує дані, додає листи до outbox",
+          "destinationId" : "23",
+          "id" : "36",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Зберігає й читає файли",
+          "destinationId" : "24",
+          "id" : "37",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "S3 API/HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python 3.12, FastAPI"
+      }, {
+        "description" : "Фоновий процес: вибирає листи з таблиці outbox і надсилає їх, повторює невдалі спроби",
+        "documentation" : { },
+        "id" : "22",
+        "name" : "Обробник листів",
+        "properties" : {
+          "structurizr.dsl.identifier" : "worker"
+        },
+        "relationships" : [ {
+          "description" : "Вибирає неопрацьовані листи й позначає надісланими",
+          "destinationId" : "23",
+          "id" : "38",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Надсилає листи",
+          "destinationId" : "4",
+          "id" : "39",
+          "sourceId" : "22",
+          "tags" : "Relationship",
+          "technology" : "SMTP/TLS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python 3.12, APScheduler"
+      }, {
+        "description" : "Користувачі, авто, каталог деталей, Build Sheet, перевірки, заміри, проєкти, скарги, outbox листів (схема ЛР № 4)",
+        "documentation" : { },
+        "id" : "23",
+        "name" : "База даних tuningspec",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MySQL 8"
+      }, {
+        "description" : "Оригінали файлів експорту Dragy і фото авто та деталей",
+        "documentation" : { },
+        "id" : "24",
+        "name" : "Сховище файлів",
+        "properties" : {
+          "structurizr.dsl.identifier" : "files"
+        },
+        "tags" : "Element,Container,Database",
+        "technology" : "MinIO (S3-сумісне)"
+      } ],
+      "description" : "Платформа для кастом-проєктів, автотюнінгу та підбору сумісності модифікацій",
+      "documentation" : { },
+      "id" : "7",
+      "name" : "TuningSpec & Build Hub",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sys"
+      },
+      "relationships" : [ {
+        "description" : "Надсилає листи підтвердження e-mail і відновлення доступу",
+        "destinationId" : "4",
+        "id" : "28",
+        "sourceId" : "7",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "TuningSpec & Build Hub",
+  "properties" : {
+    "structurizr.inspection.error" : "35",
+    "structurizr.dsl" : "d29ya3NwYWNlICJUdW5pbmdTcGVjICYgQnVpbGQgSHViIiAi0JzQvtC00LXQu9GMIEM0INGB0LjRgdGC0LXQvNC4IFR1bmluZ1NwZWMgJiBCdWlsZCBIdWIgKNCb0KAg4oSWIDgpIiB7CgogICAgIWlkZW50aWZpZXJzIGZsYXQKICAgICFpbXBsaWVkUmVsYXRpb25zaGlwcyBmYWxzZQoKICAgIG1vZGVsIHsKICAgICAgICAvLyDQntGB0L7QsdC4ICjQsNC60YLQvtGA0Lgg0JvQoCDihJYgNikKICAgICAgICB2aXNpdG9yID0gcGVyc29uICLQktGW0LTQstGW0LTRg9Cy0LDRhyIgItCd0LXQt9Cw0YDQtdGU0YHRgtGA0L7QstCw0L3QuNC5INC60L7RgNC40YHRgtGD0LLQsNGHOiDQv9C10YDQtdCz0LvRj9C00LDRlCDQutCw0YLQsNC70L7QsyDQvtC/0YPQsdC70ZbQutC+0LLQsNC90LjRhSDQv9GA0L7RlNC60YLRltCyIgogICAgICAgIG1lbWJlciA9IHBlcnNvbiAi0KPRh9Cw0YHQvdC40Log0L/RgNC+0ZTQutGC0YMg0LDQstGC0L4iICLQktC70LDRgdC90LjQuiDQsNCy0YLQviDQsNCx0L4g0LzQsNC50YHRgtC10YAt0YLRjtC90LXRgCDQtyDQtNC10LvQtdCz0L7QstCw0L3QuNC8INC/0YDQsNCy0L7QvDog0LLQtdC00LUg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXLCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQtdGC0LDQu9GWLCDQstC90L7RgdC40YLRjCDQt9Cw0LzRltGA0LgiCiAgICAgICAgYWRtaW4gPSBwZXJzb24gItCQ0LTQvNGW0L3RltGB0YLRgNCw0YLQvtGAIiAi0JLQtdC00LUg0LTQvtCy0ZbQtNC90LjQutC4INC5INC60LDRgtCw0LvQvtCzINC00LXRgtCw0LvQtdC5LCDRgNC+0LfQs9C70Y/QtNCw0ZQg0YHQutCw0YDQs9C4INC90LAg0L/RgNC+0ZTQutGC0LgiCgogICAgICAgIC8vINCX0L7QstC90ZbRiNC90ZYg0YHQuNGB0YLQtdC80LggKEVTLTAx4oCmRVMtMDMsINCb0KAg4oSWIDEpCiAgICAgICAgbWFpbCA9IHNvZnR3YXJlU3lzdGVtICLQn9C+0YjRgtC+0LLQuNC5INGB0LXRgNCy0ZbRgSIgItCU0L7RgdGC0LDQstC70Y/RlCDQu9C40YHRgtC4INC/0ZbQtNGC0LLQtdGA0LTQttC10L3QvdGPIGUtbWFpbCDRliDQstGW0LTQvdC+0LLQu9C10L3QvdGPINC00L7RgdGC0YPQv9GDIChFUy0wMSkiICJFeHRlcm5hbCIKICAgICAgICBkcmFneSA9IHNvZnR3YXJlU3lzdGVtICJEcmFneSIgIkdQUy3QstC40LzRltGA0Y7QstCw0Ycg0LTQuNC90LDQvNGW0LrQuCDQtyDQvNC+0LHRltC70YzQvdC40Lwg0LfQsNGB0YLQvtGB0YPQvdC60L7QvDsg0LXQutGB0L/QvtGA0YLRg9GUINC30LDRl9C30LTQuCDRgyDRhNCw0LnQuyAoRVMtMDIpIiAiRXh0ZXJuYWwiCiAgICAgICAgc2hvcHMgPSBzb2Z0d2FyZVN5c3RlbSAi0KHQsNC50YLQuCDQv9C+0YHRgtCw0YfQsNC70YzQvdC40LrRltCyIiAi0IbQvdGC0LXRgNC90LXRgi3QvNCw0LPQsNC30LjQvdC4INC/0LDRgNGC0L3QtdGA0ZbQsiwg0LTQtSDQutGD0L/Rg9GO0YLRjCDQtNC10YLQsNC70ZYgKEVTLTAzKSIgIkV4dGVybmFsIgoKICAgICAgICBzeXMgPSBzb2Z0d2FyZVN5c3RlbSAiVHVuaW5nU3BlYyAmIEJ1aWxkIEh1YiIgItCf0LvQsNGC0YTQvtGA0LzQsCDQtNC70Y8g0LrQsNGB0YLQvtC8LdC/0YDQvtGU0LrRgtGW0LIsINCw0LLRgtC+0YLRjtC90ZbQvdCz0YMg0YLQsCDQv9GW0LTQsdC+0YDRgyDRgdGD0LzRltGB0L3QvtGB0YLRliDQvNC+0LTQuNGE0ZbQutCw0YbRltC5IiB7CiAgICAgICAgICAgIHNwYSA9IGNvbnRhaW5lciAi0JLQtdCxLdC30LDRgdGC0L7RgdGD0L3QvtC6IiAi0IbQvdGC0LXRgNGE0LXQudGBINC60L7RgNC40YHRgtGD0LLQsNGH0LA6INC/0YDQvtGE0ZbQu9GMINCw0LLRgtC+LCBCdWlsZCBTaGVldCwg0L/QtdGA0LXQstGW0YDQutC4LCDQt9Cw0LzRltGA0LgsINC60LDRgtCw0LvQvtCzINC/0YDQvtGU0LrRgtGW0LIsINCw0LTQvNGW0L3RltGB0YLRgNGD0LLQsNC90L3RjyIgIlR5cGVTY3JpcHQsIFJlYWN0IiAiQnJvd3NlciIKICAgICAgICAgICAgYXBpID0gY29udGFpbmVyICJUdW5pbmdTcGVjIEFQSSIgItCj0YHRjyDRgdC10YDQstC10YDQvdCwINC70L7Qs9GW0LrQsCDRgyDQstC40LPQu9GP0LTRliDQvNC+0LTRg9C70YzQvdC+0LPQviDQvNC+0L3QvtC70ZbRgtGDOiBSRVNUIEFQSSwg0L/QtdGA0LXQstGW0YDQutC4INGB0YPQvNGW0YHQvdC+0YHRgtGWLCDRltC80L/QvtGA0YIg0LfQsNC80ZbRgNGW0LIsINC80L7QtNC10YDQsNGG0ZbRjyIgIlB5dGhvbiAzLjEyLCBGYXN0QVBJIiB7CiAgICAgICAgICAgICAgICBncm91cCAi0KjQsNGAINC/0YDQtdC00YHRgtCw0LLQu9C10L3QvdGPIiB7CiAgICAgICAgICAgICAgICAgICAgYXV0aCA9IGNvbXBvbmVudCAi0JDQstGC0LXQvdGC0LjRhNGW0LrQsNGG0ZbRjyDQuSDQsNCy0YLQvtGA0LjQt9Cw0YbRltGPIiAi0J/QtdGA0LXQstGW0YDRj9GUIEpXVCwg0YDQvtC70Ywg0LrQvtGA0LjRgdGC0YPQstCw0YfQsCDRliDQv9GA0LDQstC+INGA0LXQtNCw0LPRg9Cy0LDQvdC90Y8g0LDQstGC0L4gKFFSLTA1LCBRUi0wNikiICJGYXN0QVBJIERlcGVuZHMsIFB5SldUIgogICAgICAgICAgICAgICAgICAgIGNoZWNrUm91dGVyID0gY29tcG9uZW50ICLQoNC+0YPRgtC10YAg0L/QtdGA0LXQstGW0YDQvtC6IiAiUkVTVC3RgNC10YHRg9GA0YEgL2NoZWNrczog0L/RgNC40LnQvNCw0ZQg0LfQsNC/0LjRgiDQvdCwINC/0LXRgNC10LLRltGA0LrRgyDRliDQv9C+0LLQtdGA0YLQsNGUINGB0YLQsNGC0YPRgSIgIkZhc3RBUEkgQVBJUm91dGVyIgogICAgICAgICAgICAgICAgICAgIG1lYXNSb3V0ZXIgPSBjb21wb25lbnQgItCg0L7Rg9GC0LXRgCDQt9Cw0LzRltGA0ZbQsiIgIlJFU1Qt0YDQtdGB0YPRgNGBIC9tZWFzdXJlbWVudHM6INC30LDQstCw0L3RgtCw0LbQtdC90L3RjyDRhNCw0LnQu9GDLCDRltC80L/QvtGA0YIsINGA0YPRh9C90LUg0LLQvdC10YHQtdC90L3Rjywg0L/QvtGA0ZbQstC90Y/QvdC90Y8iICJGYXN0QVBJIEFQSVJvdXRlciIKICAgICAgICAgICAgICAgICAgICBjb3JlUm91dGVyID0gY29tcG9uZW50ICLQoNC+0YPRgtC10YAg0LDQstGC0L4sINC60L7QvdGE0ZbQs9GD0YDQsNGG0ZbQuSDRliDQutCw0YLQsNC70L7Qs9GDIiAiUkVTVC3RgNC10YHRg9GA0YHQuCAvdmVoaWNsZXMsIC9idWlsZC1zaGVldHMsIC9wYXJ0cywgL3Byb2plY3RzLCAvY29tcGxhaW50cywgL2F1dGgiICJGYXN0QVBJIEFQSVJvdXRlciIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGdyb3VwICLQqNCw0YAg0LfQsNGB0YLQvtGB0YPQvdC60YMiIHsKICAgICAgICAgICAgICAgICAgICBjaGVja1N2YyA9IGNvbXBvbmVudCAi0J/QtdGA0LXQstGW0YDQutCwINGB0YPQvNGW0YHQvdC+0YHRgtGWIiAi0KHRhtC10L3QsNGA0ZbQuSDQv9C10YDQtdCy0ZbRgNC60Lg6INC30LDQstCw0L3RgtCw0LbQtdC90L3RjyDQsNCy0YLQviDQuSDQtNC10YLQsNC70ZYsINC/0L7QstC90L7RgtCwINC/0LDRgNCw0LzQtdGC0YDRltCyLCDRhNC+0YDQvNGD0LLQsNC90L3RjyDRgdGC0LDRgtGD0YHRgyIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICAgICAgcnVsZXMgPSBjb21wb25lbnQgItCf0YDQsNCy0LjQu9CwINGB0YPQvNGW0YHQvdC+0YHRgtGWIiAi0J3QsNCx0ZbRgCDQv9GA0LDQstC40Lsg0LfQsCDQstC40LTQsNC80Lgg0L/QtdGA0LXQstGW0YDQvtC6INC30LAg0YHQv9GW0LvRjNC90LjQvCDRltC90YLQtdGA0YTQtdC50YHQvtC8ICjQv9Cw0YLQtdGA0L0gU3RyYXRlZ3kpIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBtZWFzU3ZjID0gY29tcG9uZW50ICLQl9Cw0LzRltGA0LgiICLQhtC80L/QvtGA0YIg0LfQsNC80ZbRgNGW0LIsINCy0ZbQtNC60LjQtNCw0L3QvdGPINC00YPQsdC70ZbQutCw0YLRltCyLCDQv9GA0LjQsifRj9C30LrQsCDQtNC+IEJ1aWxkIFNoZWV0LCDRh9C40L3QvdC+0LPQviDQvdCwINC00LDRgtGDLCDRgNGD0YfQvdC1INCy0L3QtdGB0LXQvdC90Y8sINC/0L7RgNGW0LLQvdGP0L3QvdGPIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBidWlsZFN2YyA9IGNvbXBvbmVudCAi0JDQstGC0L4g0Lkg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXIiAi0J/RgNC+0YTRltC70Ywg0LDQstGC0L4sINC00LXQu9C10LPRg9Cy0LDQvdC90Y8g0L/RgNCw0LLQsCwgQnVpbGQgU2hlZXQsINC/0L7Qt9C40YbRltGXLCDQutCw0YDRgtC4IEVDVS9UQ1UiICJQeXRob24t0LzQvtC00YPQu9GMIgogICAgICAgICAgICAgICAgICAgIGNvbW11bml0eVN2YyA9IGNvbXBvbmVudCAi0J7QsdC70ZbQutC+0LLRliDQt9Cw0L/QuNGB0Lgg0Lkg0YHQv9GW0LvRjNC90L7RgtCwIiAi0KDQtdGU0YHRgtGA0LDRhtGW0Y8g0ZYg0LLRhdGW0LQsINC/0YPQsdC70ZbQutCw0YbRltGPINC/0YDQvtGU0LrRgtGW0LIsINGB0LrQsNGA0LPQuCDQuSDQvNC+0LTQtdGA0LDRhtGW0Y8sINC00L7QstGW0LTQvdC40LrQuCIgIlB5dGhvbi3QvNC+0LTRg9C70YwiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBncm91cCAi0KjQsNGAINGW0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0LggKNCw0LTQsNC/0YLQtdGA0LgpIiB7CiAgICAgICAgICAgICAgICAgICAgcmVwb3MgPSBjb21wb25lbnQgItCg0LXQv9C+0LfQuNGC0L7RgNGW0ZcgTXlTUUwiICLQoNC10LDQu9GW0LfRg9GO0YLRjCDRltC90YLQtdGA0YTQtdC50YHQuCDQhtCg0LXQv9C+0LfQuNGC0L7RgNGW0LnigKYg0LTQu9GPINGC0LDQsdC70LjRhtGMINCb0KAg4oSWIDQgKNC/0LDRgtC10YDQvSBSZXBvc2l0b3J5KSIgIlNRTEFsY2hlbXkgMiIKICAgICAgICAgICAgICAgICAgICBkcmFneUFkYXB0ZXIgPSBjb21wb25lbnQgItCQ0LTQsNC/0YLQtdGAIERyYWd5IiAi0KDQtdCw0LvRltC30YPRlCDQhtCU0LbQtdGA0LXQu9C+0JfQsNC80ZbRgNGW0LI6INGA0L7Qt9Cx0LjRgNCw0ZQg0YTQsNC50Lsg0LXQutGB0L/QvtGA0YLRgyBEcmFneSDRgyDQt9Cw0LzRltGA0LggKNC/0LDRgtC10YDQvSBBZGFwdGVyKSIgIlB5dGhvbiwgY3N2IgogICAgICAgICAgICAgICAgICAgIGZpbGVBZGFwdGVyID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgCDRgdGF0L7QstC40YnQsCDRhNCw0LnQu9GW0LIiICLQoNC10LDQu9GW0LfRg9GUINCG0KHRhdC+0LLQuNGJ0LXQpNCw0LnQu9GW0LI6INC30LHQtdGA0ZbQs9Cw0ZQg0Lkg0YfQuNGC0LDRlCDRhNCw0LnQu9C4INCyIFMzLdGB0YPQvNGW0YHQvdC+0LzRgyDRgdGF0L7QstC40YnRliAo0L/QsNGC0LXRgNC9IEFkYXB0ZXIpIiAiYm90bzMiCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgd29ya2VyID0gY29udGFpbmVyICLQntCx0YDQvtCx0L3QuNC6INC70LjRgdGC0ZbQsiIgItCk0L7QvdC+0LLQuNC5INC/0YDQvtGG0LXRgTog0LLQuNCx0LjRgNCw0ZQg0LvQuNGB0YLQuCDQtyDRgtCw0LHQu9C40YbRliBvdXRib3gg0ZYg0L3QsNC00YHQuNC70LDRlCDRl9GFLCDQv9C+0LLRgtC+0YDRjtGUINC90LXQstC00LDQu9GWINGB0L/RgNC+0LHQuCIgIlB5dGhvbiAzLjEyLCBBUFNjaGVkdWxlciIKICAgICAgICAgICAgZGIgPSBjb250YWluZXIgItCR0LDQt9CwINC00LDQvdC40YUgdHVuaW5nc3BlYyIgItCa0L7RgNC40YHRgtGD0LLQsNGH0ZYsINCw0LLRgtC+LCDQutCw0YLQsNC70L7QsyDQtNC10YLQsNC70LXQuSwgQnVpbGQgU2hlZXQsINC/0LXRgNC10LLRltGA0LrQuCwg0LfQsNC80ZbRgNC4LCDQv9GA0L7RlNC60YLQuCwg0YHQutCw0YDQs9C4LCBvdXRib3gg0LvQuNGB0YLRltCyICjRgdGF0LXQvNCwINCb0KAg4oSWIDQpIiAiTXlTUUwgOCIgIkRhdGFiYXNlIgogICAgICAgICAgICBmaWxlcyA9IGNvbnRhaW5lciAi0KHRhdC+0LLQuNGJ0LUg0YTQsNC50LvRltCyIiAi0J7RgNC40LPRltC90LDQu9C4INGE0LDQudC70ZbQsiDQtdC60YHQv9C+0YDRgtGDIERyYWd5INGWINGE0L7RgtC+INCw0LLRgtC+INGC0LAg0LTQtdGC0LDQu9C10LkiICJNaW5JTyAoUzMt0YHRg9C80ZbRgdC90LUpIiAiRGF0YWJhc2UiCiAgICAgICAgfQoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMSAtINGB0LjRgdGC0LXQvNC90LjQuSDQutC+0L3RgtC10LrRgdGCICjQsdC10Lcg0YLQtdGF0L3QvtC70L7Qs9GW0LkpCiAgICAgICAgdmlzaXRvciAtPiBzeXMgItCf0LXRgNC10LPQu9GP0LTQsNGUINC60LDRgtCw0LvQvtCzINC+0L/Rg9Cx0LvRltC60L7QstCw0L3QuNGFINC/0YDQvtGU0LrRgtGW0LIiCiAgICAgICAgbWVtYmVyIC0+IHN5cyAi0JLQtdC00LUg0LDQstGC0L4g0LkgQnVpbGQgU2hlZXQsINC/0LXRgNC10LLRltGA0Y/RlCDRgdGD0LzRltGB0L3RltGB0YLRjCDQtNC10YLQsNC70LXQuSwg0ZbQvNC/0L7RgNGC0YPRlCDQt9Cw0LzRltGA0LgiCiAgICAgICAgYWRtaW4gLT4gc3lzICLQktC10LTQtSDQtNC+0LLRltC00L3QuNC60Lgg0Lkg0LrQsNGC0LDQu9C+0LMg0LTQtdGC0LDQu9C10LksINGA0L7Qt9Cz0LvRj9C00LDRlCDRgdC60LDRgNCz0LgiCiAgICAgICAgc3lzIC0+IG1haWwgItCd0LDQtNGB0LjQu9Cw0ZQg0LvQuNGB0YLQuCDQv9GW0LTRgtCy0LXRgNC00LbQtdC90L3RjyBlLW1haWwg0ZYg0LLRltC00L3QvtCy0LvQtdC90L3RjyDQtNC+0YHRgtGD0L/RgyIKICAgICAgICBtYWlsIC0+IG1lbWJlciAi0JTQvtGB0YLQsNCy0LvRj9GUINC70LjRgdGC0LgiCiAgICAgICAgbWVtYmVyIC0+IGRyYWd5ICLQl9Cw0L/QuNGB0YPRlCDQt9Cw0ZfQt9C00Lgg0Lkg0LXQutGB0L/QvtGA0YLRg9GUINGX0YUg0YMg0YTQsNC50LsiCiAgICAgICAgbWVtYmVyIC0+IHNob3BzICLQmtGD0L/Rg9GUINC00LXRgtCw0LvRliDQt9CwINC/0L7RgdC40LvQsNC90L3Rj9C80Lgg0Lcg0LrQsNGC0LDQu9C+0LPRgyIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDIgLSDQutC+0L3RgtC10LnQvdC10YDQuAogICAgICAgIHZpc2l0b3IgLT4gc3BhICLQn9C10YDQtdCz0LvRj9C00LDRlCDQutCw0YLQsNC70L7QsyDQv9GA0L7RlNC60YLRltCyIiAiSFRUUFMiCiAgICAgICAgbWVtYmVyIC0+IHNwYSAi0JLQtdC00LUg0LrQvtC90YTRltCz0YPRgNCw0YbRltGXLCDQv9C10YDQtdCy0ZbRgNGP0ZQg0LTQtdGC0LDQu9GWLCDQt9Cw0LLQsNC90YLQsNC20YPRlCDRhNCw0LnQu9C4INC30LDQvNGW0YDRltCyIiAiSFRUUFMiCiAgICAgICAgYWRtaW4gLT4gc3BhICLQktC10LTQtSDQutCw0YLQsNC70L7QsyDRliDQvNC+0LTQtdGA0YPRlCDQv9GA0L7RlNC60YLQuCIgIkhUVFBTIgogICAgICAgIHNwYSAtPiBhcGkgItCS0LjQutC70LjQutCw0ZQgUkVTVCBBUEkg0Lcg0YLQvtC60LXQvdC+0Lwg0LTQvtGB0YLRg9C/0YMiICJKU09OL0hUVFBTIgogICAgICAgIGFwaSAtPiBkYiAi0KfQuNGC0LDRlCDQuSDQt9Cw0L/QuNGB0YPRlCDQtNCw0L3Rliwg0LTQvtC00LDRlCDQu9C40YHRgtC4INC00L4gb3V0Ym94IiAiU1FML1RDUCIKICAgICAgICBhcGkgLT4gZmlsZXMgItCX0LHQtdGA0ZbQs9Cw0ZQg0Lkg0YfQuNGC0LDRlCDRhNCw0LnQu9C4IiAiUzMgQVBJL0hUVFBTIgogICAgICAgIHdvcmtlciAtPiBkYiAi0JLQuNCx0LjRgNCw0ZQg0L3QtdC+0L/RgNCw0YbRjNC+0LLQsNC90ZYg0LvQuNGB0YLQuCDQuSDQv9C+0LfQvdCw0YfQsNGUINC90LDQtNGW0YHQu9Cw0L3QuNC80LgiICJTUUwvVENQIgogICAgICAgIHdvcmtlciAtPiBtYWlsICLQndCw0LTRgdC40LvQsNGUINC70LjRgdGC0LgiICJTTVRQL1RMUyIKCiAgICAgICAgLy8g0KDRltCy0LXQvdGMIDMgLSDQutC+0LzQv9C+0L3QtdC90YLQuCBUdW5pbmdTcGVjIEFQSQogICAgICAgIHNwYSAtPiBhdXRoICLQndCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtyDRgtC+0LrQtdC90L7QvCDQtNC+0YHRgtGD0L/RgyIgIkpTT04vSFRUUFMiCiAgICAgICAgYXV0aCAtPiBjaGVja1JvdXRlciAi0J/QtdGA0LXQtNCw0ZQg0LDQstGC0LXQvdGC0LjRhNGW0LrQvtCy0LDQvdC40Lkg0LfQsNC/0LjRgiIKICAgICAgICBhdXRoIC0+IG1lYXNSb3V0ZXIgItCf0LXRgNC10LTQsNGUINCw0LLRgtC10L3RgtC40YTRltC60L7QstCw0L3QuNC5INC30LDQv9C40YIiCiAgICAgICAgYXV0aCAtPiBjb3JlUm91dGVyICLQn9C10YDQtdC00LDRlCDQsNCy0YLQtdC90YLQuNGE0ZbQutC+0LLQsNC90LjQuSDQt9Cw0L/QuNGCIgogICAgICAgIGF1dGggLT4gYnVpbGRTdmMgItCf0LXRgNC10LLRltGA0Y/RlCDQstC70LDRgdC90LjQutCwINCw0LLRgtC+INC5INC00LXQu9C10LPRg9Cy0LDQvdC90Y8iCiAgICAgICAgY2hlY2tSb3V0ZXIgLT4gY2hlY2tTdmMgItCX0LDQv9GD0YHQutCw0ZQg0L/QtdGA0LXQstGW0YDQutGDIgogICAgICAgIG1lYXNSb3V0ZXIgLT4gbWVhc1N2YyAi0J/QtdGA0LXQtNCw0ZQg0YTQsNC50Lsg0ZYg0L7QsdGA0LDQvdGWINC30LDQvNGW0YDQuCIKICAgICAgICBjb3JlUm91dGVyIC0+IGJ1aWxkU3ZjICLQktC40LrQu9C40LrQsNGUINGB0YbQtdC90LDRgNGW0Zcg0LDQstGC0L4g0Lkg0LrQvtC90YTRltCz0YPRgNCw0YbRltC5IgogICAgICAgIGNvcmVSb3V0ZXIgLT4gY29tbXVuaXR5U3ZjICLQktC40LrQu9C40LrQsNGUINGB0YbQtdC90LDRgNGW0Zcg0YDQtdGU0YHRgtGA0LDRhtGW0ZcsINC/0YPQsdC70ZbQutCw0YbRltGXINC5INC80L7QtNC10YDQsNGG0ZbRlyIKICAgICAgICBjaGVja1N2YyAtPiBydWxlcyAi0JLQuNC60L7QvdGD0ZQg0L/RgNCw0LLQuNC70LAg0LfQsCDQstC40LTQsNC80Lgg0L/QtdGA0LXQstGW0YDQvtC6IgogICAgICAgIGNoZWNrU3ZjIC0+IHJlcG9zICLQp9C40YLQsNGUINCw0LLRgtC+INC5INC00LXRgtCw0LvRjCwg0LfQsdC10YDRltCz0LDRlCDQv9C10YDQtdCy0ZbRgNC60YMiCiAgICAgICAgbWVhc1N2YyAtPiBkcmFneUFkYXB0ZXIgItCg0L7Qt9Cx0LjRgNCw0ZQg0YTQsNC50Lsg0LXQutGB0L/QvtGA0YLRgyIKICAgICAgICBtZWFzU3ZjIC0+IGZpbGVBZGFwdGVyICLQl9Cx0LXRgNGW0LPQsNGUINC+0YDQuNCz0ZbQvdCw0Lsg0YTQsNC50LvRgyIKICAgICAgICBtZWFzU3ZjIC0+IHJlcG9zICLQp9C40YLQsNGUINC30LDQvNGW0YDQuCDQuSDRh9C40L3QvdC40LkgQnVpbGQgU2hlZXQsINC30LHQtdGA0ZbQs9Cw0ZQg0LfQsNC80ZbRgNC4IgogICAgICAgIGJ1aWxkU3ZjIC0+IHJlcG9zICLQp9C40YLQsNGUINC5INC30LHQtdGA0ZbQs9Cw0ZQg0LDQstGC0L4sIEJ1aWxkIFNoZWV0LCDQtNC10LvQtdCz0YPQstCw0L3QvdGPIgogICAgICAgIGNvbW11bml0eVN2YyAtPiByZXBvcyAi0JfQsdC10YDRltCz0LDRlCDQutC+0YDQuNGB0YLRg9Cy0LDRh9GW0LIsINC/0YDQvtGU0LrRgtC4LCDRgdC60LDRgNCz0Lgg0Lkg0LvQuNGB0YLQuCBvdXRib3giCiAgICAgICAgcmVwb3MgLT4gZGIgItCn0LjRgtCw0ZQg0Lkg0LfQsNC/0LjRgdGD0ZQg0LTQsNC90ZYiICJTUUwvVENQIgogICAgICAgIGZpbGVBZGFwdGVyIC0+IGZpbGVzICLQl9Cw0L/QuNGB0YPRlCDQuSDRh9C40YLQsNGUINC+0LEn0ZTQutGC0LgiICJTMyBBUEkvSFRUUFMiCgogICAgICAgIC8vINCg0L7Qt9Cz0L7RgNGC0LDQvdC90Y8KICAgICAgICBwcm9kID0gZGVwbG95bWVudEVudmlyb25tZW50ICJQcm9kdWN0aW9uIiB7CiAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQn9GA0LjRgdGC0YDRltC5INC60L7RgNC40YHRgtGD0LLQsNGH0LAiICIiICLQn9CaINCw0LHQviDRgdC80LDRgNGC0YTQvtC9LCDRgdGD0YfQsNGB0L3QuNC5INCx0YDQsNGD0LfQtdGAIiB7CiAgICAgICAgICAgICAgICBzcGFJbnN0ID0gY29udGFpbmVySW5zdGFuY2Ugc3BhCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCl0LzQsNGA0L3QuNC5INC/0YDQvtCy0LDQudC00LXRgCIgIiIgItCg0LXQs9GW0L7QvSDQhNChLCDQv9GA0LjQstCw0YLQvdCwINC80LXRgNC10LbQsCIgewogICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCS0Jwg0LfQsNGB0YLQvtGB0YPQvdC60ZbQsiIgIiIgIlVidW50dSBTZXJ2ZXIgMjQuMDQgTFRTLCA0IHZDUFUsIDgg0JPQkSIgewogICAgICAgICAgICAgICAgICAgIHByb3h5ID0gaW5mcmFzdHJ1Y3R1cmVOb2RlICLQl9Cy0L7RgNC+0YLQvdC40Lkg0L/RgNC+0LrRgdGWIiAiVExTLCDRgNC+0LfQtNCw0YfQsCDRgdGC0LDRgtC40YfQvdC40YUg0YTQsNC50LvRltCyIFNQQSwg0LHQsNC70LDQvdGB0YPQstCw0L3QvdGPIC9hcGkg0LzRltC2INC10LrQt9C10LzQv9C70Y/RgNCw0LzQuCBBUEkiICJuZ2lueCIKICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAiRG9ja2VyIEVuZ2luZSIgIiIgIkRvY2tlciAyNywgcmVzdGFydDogYWx3YXlzIiB7CiAgICAgICAgICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICJhcGktMSIgIiIgItCa0L7QvdGC0LXQudC90LXRgCBEb2NrZXIsIHV2aWNvcm4iIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFwaUluc3QxID0gY29udGFpbmVySW5zdGFuY2UgYXBpCiAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgImFwaS0yIiAiIiAi0JrQvtC90YLQtdC50L3QtdGAIERvY2tlciwgdXZpY29ybiIgewogICAgICAgICAgICAgICAgICAgICAgICAgICAgYXBpSW5zdDIgPSBjb250YWluZXJJbnN0YW5jZSBhcGkKICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAid29ya2VyIiAiIiAi0JrQvtC90YLQtdC50L3QtdGAIERvY2tlciIgewogICAgICAgICAgICAgICAgICAgICAgICAgICAgd29ya2VySW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIHdvcmtlcgogICAgICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICJtaW5pbyIgIiIgItCa0L7QvdGC0LXQudC90LXRgCBEb2NrZXIsINGC0L7QvCDQvdCwIFNTRCIgewogICAgICAgICAgICAgICAgICAgICAgICAgICAgZmlsZXNJbnN0ID0gY29udGFpbmVySW5zdGFuY2UgZmlsZXMKICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQktCcINCx0LDQt9C4INC00LDQvdC40YUiICIiICJVYnVudHUgU2VydmVyIDI0LjA0IExUUywgMiB2Q1BVLCA0INCT0JEiIHsKICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KHQmtCR0JQiICIiICJNeVNRTCA4IENvbW11bml0eSBTZXJ2ZXIiIHsKICAgICAgICAgICAgICAgICAgICAgICAgZGJJbnN0ID0gY29udGFpbmVySW5zdGFuY2UgZGIKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgYmFja3VwID0gaW5mcmFzdHJ1Y3R1cmVOb2RlICLQoNC10LfQtdGA0LLQvdC1INC60L7Qv9GW0Y7QstCw0L3QvdGPIiAi0KnQvtC00LXQvdC90LjQuSDQtNCw0LzQvyDQkdCULCDQt9Cx0LXRgNGW0LPQsNC90L3RjyAzMCDQtNC90ZbQsiAoUVItMDgpIiAiY3JvbiwgbXlzcWxkdW1wIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIHNwYUluc3QgLT4gcHJveHkgItCX0LDQstCw0L3RgtCw0LbRg9GUIFNQQSDQuSDQvdCw0LTRgdC40LvQsNGUINC30LDQv9C40YLQuCDQtNC+IEFQSSIgIkhUVFBTLCDQv9C+0YDRgiA0NDMiCiAgICAgICAgICAgIHByb3h5IC0+IGFwaUluc3QxICLQn9C10YDQtdC00LDRlCDQt9Cw0L/QuNGC0Lgg0LTQviBBUEkiICJIVFRQLCDQv9C+0YDRgiA4MDAwIgogICAgICAgICAgICBwcm94eSAtPiBhcGlJbnN0MiAi0J/QtdGA0LXQtNCw0ZQg0LfQsNC/0LjRgtC4INC00L4gQVBJIiAiSFRUUCwg0L/QvtGA0YIgODAwMCIKICAgICAgICAgICAgYmFja3VwIC0+IGRiSW5zdCAi0KHRgtCy0L7RgNGO0ZQg0YnQvtC00LXQvdC90LjQuSDQtNCw0LzQvyIgIm15c3FsZHVtcC9UQ1AiCiAgICAgICAgICAgIGJhY2t1cCAtPiBmaWxlc0luc3QgItCS0LjQstCw0L3RgtCw0LbRg9GUINC60L7Qv9GW0Zcg0LTQsNC80L/RltCyIiAiUzMgQVBJIgogICAgICAgIH0KICAgIH0KCiAgICB2aWV3cyB7CiAgICAgICAgc3lzdGVtQ29udGV4dCBzeXMgIkNvbnRleHQiICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyBUdW5pbmdTcGVjICYgQnVpbGQgSHViIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINGB0LjRgdGC0LXQvNC90L7Qs9C+INC60L7QvdGC0LXQutGB0YLRgyBUdW5pbmdTcGVjICYgQnVpbGQgSHViIgogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgLy8g0LfQvtCy0L3RltGI0L3RliDRgdC40YHRgtC10LzQuCwg0Lcg0Y/QutC40LzQuCDQstC30LDRlNC80L7QtNGW0ZQg0LvQuNGI0LUg0L7RgdC+0LHQsAogICAgICAgICAgICBpbmNsdWRlIGRyYWd5CiAgICAgICAgICAgIGluY2x1ZGUgc2hvcHMKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgY29udGFpbmVyIHN5cyAiQ29udGFpbmVycyIgItCU0ZbQsNCz0YDQsNC80LAg0LrQvtC90YLQtdC50L3QtdGA0ZbQsiBUdW5pbmdTcGVjICYgQnVpbGQgSHViIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvdGC0LXQudC90LXRgNGW0LIgVHVuaW5nU3BlYyAmIEJ1aWxkIEh1YiIKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIC8vINC30LIn0Y/Qt9C60Lgg0L7RgdC+0LHQuCDRltC3INC30L7QstC90ZbRiNC90ZbQvNC4INGB0LjRgdGC0LXQvNCw0LzQuCDQv9C+0LrQsNC30LDQvdC+INC90LAg0LTRltCw0LPRgNCw0LzRliDQutC+0L3RgtC10LrRgdGC0YMKICAgICAgICAgICAgZXhjbHVkZSByZWxhdGlvbnNoaXA9PW1haWwtPm1lbWJlcgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICBjb21wb25lbnQgYXBpICJDb21wb25lbnRzIiAi0JTRltCw0LPRgNCw0LzQsCDQutC+0LzQv9C+0L3QtdC90YLRltCyINC60L7QvdGC0LXQudC90LXRgNCwIFR1bmluZ1NwZWMgQVBJIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvNC/0L7QvdC10L3RgtGW0LIg0LrQvtC90YLQtdC50L3QtdGA0LAgVHVuaW5nU3BlYyBBUEkiCiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IHRiCiAgICAgICAgfQoKICAgICAgICBkeW5hbWljIHN5cyAiVUMxNCIgItCU0LjQvdCw0LzRltGH0L3QsCDQtNGW0LDQs9GA0LDQvNCwIFVDLTE0IMKr0IbQvNC/0L7RgNGC0YPQstCw0YLQuCDQt9Cw0LzRltGA0Lgg0LcgRHJhZ3nCuyIgewogICAgICAgICAgICB0aXRsZSAi0JTQuNC90LDQvNGW0YfQvdCwINC00ZbQsNCz0YDQsNC80LAgVUMtMTQgwqvQhtC80L/QvtGA0YLRg9Cy0LDRgtC4INC30LDQvNGW0YDQuCDQtyBEcmFnecK7IgogICAgICAgICAgICBtZW1iZXIgLT4gZHJhZ3kgItCV0LrRgdC/0L7RgNGC0YPRlCDQt9Cw0ZfQt9C00Lgg0Lcg0LfQsNGB0YLQvtGB0YPQvdC60YMgRHJhZ3kg0YMg0YTQsNC50LsiCiAgICAgICAgICAgIG1lbWJlciAtPiBzcGEgItCe0LHQuNGA0LDRlCDQsNCy0YLQviDQuSDRhNCw0LnQuyDQtdC60YHQv9C+0YDRgtGDIgogICAgICAgICAgICBzcGEgLT4gYXBpICLQndCw0LTRgdC40LvQsNGUINGE0LDQudC7INC90LAg0YDQvtC30L/RltC30L3QsNCy0LDQvdC90Y8iCiAgICAgICAgICAgIGFwaSAtPiBmaWxlcyAi0JfQsdC10YDRltCz0LDRlCDQvtGA0LjQs9GW0L3QsNC7INGE0LDQudC70YMiCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0KfQuNGC0LDRlCDQvdCw0Y/QstC90ZYg0LfQsNC80ZbRgNC4INCw0LLRgtC+INC00LvRjyDQstGW0LTQutC40LTQsNC90L3RjyDQtNGD0LHQu9GW0LrQsNGC0ZbQsiIKICAgICAgICAgICAgbWVtYmVyIC0+IHNwYSAi0J/RltC00YLQstC10YDQtNC20YPRlCDRltC80L/QvtGA0YIg0L7QsdGA0LDQvdC40YUg0LfQsNC80ZbRgNGW0LIiCiAgICAgICAgICAgIHNwYSAtPiBhcGkgItCd0LDQtNGB0LjQu9Cw0ZQg0L7QsdGA0LDQvdGWINC30LDQvNGW0YDQuCDQtNC70Y8g0ZbQvNC/0L7RgNGC0YMiCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0KjRg9C60LDRlCBCdWlsZCBTaGVldCwg0YfQuNC90L3QuNC5INC90LAg0LTQsNGC0YMg0LrQvtC20L3QvtCz0L4g0LfQsNC80ZbRgNGDIChVQy0xNSkiCiAgICAgICAgICAgIGFwaSAtPiBkYiAi0JfQsdC10YDRltCz0LDRlCDQv9GA0LjQsifRj9C30LDQvdGWINC30LDQvNGW0YDQuCIKICAgICAgICAgICAgYXV0b0xheW91dCBscgogICAgICAgIH0KCiAgICAgICAgZGVwbG95bWVudCBzeXMgcHJvZCAiRGVwbG95bWVudCIgItCU0ZbQsNCz0YDQsNC80LAg0YDQvtC30LPQvtGA0YLQsNC90L3Rjywg0YHQtdGA0LXQtNC+0LLQuNGJ0LUgUHJvZHVjdGlvbiIgewogICAgICAgICAgICB0aXRsZSAi0JTRltCw0LPRgNCw0LzQsCDRgNC+0LfQs9C+0YDRgtCw0L3QvdGPLCDRgdC10YDQtdC00L7QstC40YnQtSBQcm9kdWN0aW9uIgogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgLy8g0LfQsNC/0LjRgtC4INCx0YDQsNGD0LfQtdGA0LAg0L/RgNC+0YXQvtC00Y/RgtGMINGH0LXRgNC10Lcg0LfQstC+0YDQvtGC0L3QuNC5INC/0YDQvtC60YHRlgogICAgICAgICAgICBleGNsdWRlIHJlbGF0aW9uc2hpcD09c3BhSW5zdC0+YXBpSW5zdDEKICAgICAgICAgICAgZXhjbHVkZSByZWxhdGlvbnNoaXA9PXNwYUluc3QtPmFwaUluc3QyCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJQZXJzb24iIHsKICAgICAgICAgICAgICAgIHNoYXBlIFBlcnNvbgogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMxMTY4YmQKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJFeHRlcm5hbCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjOGI4YjhiCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM0MzhkZDUKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJCcm93c2VyIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBXZWJCcm93c2VyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiRGF0YWJhc2UiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICM4NWJiZjAKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJJbmZyYXN0cnVjdHVyZSBOb2RlIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICNlNWU1ZTUKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJEZXBsb3ltZW50IE5vZGUiIHsKICAgICAgICAgICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgICAgICAgICAgc3R5bGUgZGFzaGVkCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9Cgp9",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "containerId" : "9",
+      "description" : "Діаграма компонентів контейнера TuningSpec API",
+      "elements" : [ {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "13",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "14",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "15",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "16",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "17",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "18",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "19",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "20",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "21",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: TuningSpec & Build Hub - TuningSpec API",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "40"
+      }, {
+        "id" : "41"
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47"
+      }, {
+        "id" : "48"
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      }, {
+        "id" : "57"
+      } ],
+      "title" : "Діаграма компонентів контейнера TuningSpec API"
+    } ],
+    "configuration" : {
+      "styles" : {
+        "elements" : [ {
+          "shape" : "WebBrowser",
+          "tag" : "Browser"
+        }, {
+          "background" : "#85bbf0",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#438dd5",
+          "tag" : "Container"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "Database"
+        }, {
+          "color" : "#000000",
+          "tag" : "Deployment Node"
+        }, {
+          "color" : "#ffffff",
+          "tag" : "Element"
+        }, {
+          "background" : "#8b8b8b",
+          "tag" : "External"
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
+        }, {
+          "background" : "#08427b",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#1168bd",
+          "tag" : "Software System"
+        } ],
+        "relationships" : [ {
+          "style" : "Dashed",
+          "tag" : "Relationship"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "TopBottom",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма контейнерів TuningSpec & Build Hub",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "22",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: TuningSpec & Build Hub",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      }, {
+        "id" : "39"
+      } ],
+      "softwareSystemId" : "7",
+      "title" : "Діаграма контейнерів TuningSpec & Build Hub"
+    } ],
+    "deploymentViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма розгортання, середовище Production",
+      "elements" : [ {
+        "id" : "58",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "59",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "60",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "61",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "62",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "63",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "64",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "65",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "67",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "68",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "70",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "71",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "72",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "73",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "76",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "77",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "78",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "82",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: TuningSpec & Build Hub - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "74"
+      }, {
+        "id" : "75"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      }, {
+        "id" : "83"
+      }, {
+        "id" : "84"
+      }, {
+        "id" : "85"
+      }, {
+        "id" : "86"
+      }, {
+        "id" : "87"
+      } ],
+      "softwareSystemId" : "7",
+      "title" : "Діаграма розгортання, середовище Production"
+    } ],
+    "dynamicViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Динамічна діаграма UC-14 «Імпортувати заміри з Dragy»",
+      "elementId" : "7",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "23",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "24",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC14",
+      "name" : "Dynamic View: TuningSpec & Build Hub",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Експортує заїзди з застосунку Dragy у файл",
+        "id" : "30",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Обирає авто й файл експорту",
+        "id" : "33",
+        "order" : "2",
+        "response" : false
+      }, {
+        "description" : "Надсилає файл на розпізнавання",
+        "id" : "35",
+        "order" : "3",
+        "response" : false
+      }, {
+        "description" : "Зберігає оригінал файлу",
+        "id" : "37",
+        "order" : "4",
+        "response" : false
+      }, {
+        "description" : "Читає наявні заміри авто для відкидання дублікатів",
+        "id" : "36",
+        "order" : "5",
+        "response" : false
+      }, {
+        "description" : "Підтверджує імпорт обраних замірів",
+        "id" : "33",
+        "order" : "6",
+        "response" : false
+      }, {
+        "description" : "Надсилає обрані заміри для імпорту",
+        "id" : "35",
+        "order" : "7",
+        "response" : false
+      }, {
+        "description" : "Шукає Build Sheet, чинний на дату кожного заміру (UC-15)",
+        "id" : "36",
+        "order" : "8",
+        "response" : false
+      }, {
+        "description" : "Зберігає прив'язані заміри",
+        "id" : "36",
+        "order" : "9",
+        "response" : false
+      } ],
+      "title" : "Динамічна діаграма UC-14 «Імпортувати заміри з Dragy»"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 100,
+        "vertices" : true
+      },
+      "description" : "Діаграма системного контексту TuningSpec & Build Hub",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: TuningSpec & Build Hub",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      }, {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      } ],
+      "softwareSystemId" : "7",
+      "title" : "Діаграма системного контексту TuningSpec & Build Hub"
+    } ]
+  }
+}
